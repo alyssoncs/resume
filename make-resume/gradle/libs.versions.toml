@@ -1,7 +1,7 @@
 [versions]
 dagp = "3.21.0"
 dependencies-sorter = "0.21.0"
-detekt = "2.0.0-alpha.6"
+detekt = "2.0.0-alpha.8"
 jacoco = "0.8.13"
 java = "22"
 junit = "6.1.3"
