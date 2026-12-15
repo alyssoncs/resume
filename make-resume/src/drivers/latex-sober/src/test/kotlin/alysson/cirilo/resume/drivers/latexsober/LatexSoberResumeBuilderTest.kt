@@ -18,7 +18,11 @@ class LatexSoberResumeBuilderTest : ResumeBuilderTest() {
         educationDateFormatter: DateTimeFormatter,
     ): ResumeBuilder {
         return LatexSoberResumeBuilder(
-            template = "\\begin{document}\n<content>\n\\end{document}",
+            template = """
+                \begin{document}
+                <content>
+                \end{document}
+            """.trimIndent(),
             contentPlaceholder = "<content>",
             workDateFormatter = workDateFormatter,
             educationDateFormatter = educationDateFormatter,
@@ -246,14 +250,14 @@ class LatexSoberResumeBuilderTest : ResumeBuilderTest() {
     fun `ampersand in the section should be italic`() {
         resumeBuilder
             .startSection("this & that")
-            .build() shouldBe wrapAroundDocument("\\section{this \\textit{\\&} that}")
+            .build() shouldBe wrapAroundDocument("""\section{this \textit{\&} that}""")
     }
 
     private fun wrapAroundDocument(content: String): String {
-        return "\\begin{document}\n" +
-            content.replaceIndent("    ") +
-            "\n" +
-            "\\end{document}" +
-            "\n"
+        return buildString {
+            appendLine("""\begin{document}""")
+            appendLine(content.replaceIndent("    "))
+            appendLine("""\end{document}""")
+        }
     }
 }

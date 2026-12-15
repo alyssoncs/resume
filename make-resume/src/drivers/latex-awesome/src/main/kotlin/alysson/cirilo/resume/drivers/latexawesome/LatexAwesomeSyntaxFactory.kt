@@ -80,7 +80,7 @@ internal class LatexAwesomeSyntaxFactory(
     private fun awesomeHeader(header: Header): String {
         return """
             \name{${header.firstName}}{${header.lastName}}
-            \position{${header.headline.joinToString("{\\enskip\\starredbullet\\enskip}")}}
+            \position{${header.headline.joinToString("""{\enskip\starredbullet\enskip}""")}}
             \address{${header.contactInformation.location.displayName}}
             \email{${header.contactInformation.email.displayName}}
             \homepage{${header.contactInformation.homepage.displayName}}

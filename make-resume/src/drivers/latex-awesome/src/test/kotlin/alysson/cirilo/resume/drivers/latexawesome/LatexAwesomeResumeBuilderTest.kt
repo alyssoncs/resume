@@ -56,7 +56,11 @@ class LatexAwesomeResumeBuilderTest : ResumeBuilderTest() {
             \github{${contactInfo.github.displayName}}
             \linkedin{${contactInfo.linkedin.displayName}}
         """.trimIndent(),
-        content = "\\makecvheader[C]\n\n",
+        content = """
+            \makecvheader[C]
+
+
+        """.trimIndent(),
     )
 
     override fun generateTwoExperiencesWithNoBullets(
@@ -289,12 +293,11 @@ class LatexAwesomeResumeBuilderTest : ResumeBuilderTest() {
     }
 
     private fun wrapAroundDocument(header: String, content: String): String {
-        return header +
-            "\n" +
-            "\\begin{document}\n" +
-            content.replaceIndent("    ") +
-            "\n" +
-            "\\end{document}" +
-            "\n"
+        return buildString {
+            appendLine(header)
+            appendLine("""\begin{document}""")
+            appendLine(content.replaceIndent("    "))
+            appendLine("""\end{document}""")
+        }
     }
 }

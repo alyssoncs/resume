@@ -19,7 +19,7 @@ internal class LatexSoberSyntaxFactory(
         return """
             % constants
             \name{$name}
-            \headline{${headline.joinToString(separator = "{\\enskip\\starredbullet\\enskip}") { it }}}
+            \headline{${headline.joinToString(separator = """{\enskip\starredbullet\enskip}""") { it }}}
             \email{${contactInformation.email.url}}{${contactInformation.email.displayName}}
             \homepage{${contactInformation.homepage.url}}{${contactInformation.homepage.displayName}}
             \linkedin{${contactInformation.linkedin.url}}{${contactInformation.linkedin.displayName}}
@@ -132,9 +132,11 @@ internal class LatexSoberSyntaxFactory(
         return if (items.isEmpty())
             null
         else
-            "\\begin{itemize}\n${
-                items.joinToString(itemsSeparator) { "\\item $it" }.reindent(1)
-            }\n\\end{itemize}"
+            buildString {
+                appendLine("""\begin{itemize}""")
+                appendLine(items.joinToString(itemsSeparator) { "\\item $it" }.reindent(1))
+                append("""\end{itemize}""")
+            }
     }
 
     private fun makeProjectOrPublication(projectOrPublication: ProjectOrPublication): String {

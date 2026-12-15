@@ -63,11 +63,11 @@ data class SerializableEnrollmentPeriod(
     init {
         val b = dateRegex.matches(from)
         require(b) {
-            "\"${::from.name}\" should be in the \"MM-yyyy\" format, but was $from"
+            """"${::from.name}" should be in the "MM-yyyy" format, but was $from"""
         }
 
         require(dateRegex.matches(to) || to == CURRENT) {
-            "\"${::to.name}\" should be \"$CURRENT\" or be in the \"MM-yyyy\" format, but was \"$to\""
+            """"${::to.name}" should be "$CURRENT" or be in the "MM-yyyy" format, but was "$to""""
         }
     }
 
