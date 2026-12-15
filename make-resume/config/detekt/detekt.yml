@@ -147,6 +147,8 @@ coroutines:
       - 'IO'
       - 'Default'
       - 'Unconfined'
+  MissingStackTraceRecoverable:
+    active: true
   RedundantSuspendModifier:
     active: true
   SleepInsteadOfDelay:
@@ -375,6 +377,8 @@ performance:
     active: true
   UnnecessaryPartOfBinaryExpression:
     active: false
+  UnnecessarySubjectlessWhen:
+    active: true
   UnnecessaryTemporaryInstantiation:
     active: true
   UnnecessaryTypeCasting:
@@ -499,11 +503,15 @@ potential-bugs:
     active: true
   EqualsWithHashCodeExist:
     active: true
+  EqualsWithHashCodeUseSameFields:
+    active: true
   ExitOutsideMain:
     active: false
   ExplicitGarbageCollectionCall:
     active: true
   HasPlatformType:
+    active: true
+  IgnoredJavaDefaultMethod:
     active: true
   IgnoredReturnValue:
     active: true
@@ -584,6 +592,8 @@ style:
     active: true
   AbstractClassCanBeInterface:
     active: true
+  AvoidDollarLiteralInterpolation:
+    active: true
   BracesOnIfStatements:
     active: false
     singleLine: 'never'
@@ -599,6 +609,8 @@ style:
     includeElvis: true
   ClassOrdering:
     active: false
+  CollapseAnnotationUseSiteTargets:
+    active: true
   CollapsibleIfStatements:
     active: false
   DataClassContainsFunctions:
@@ -686,6 +698,9 @@ style:
   ForbiddenOptIn:
     active: false
     markerClasses: []
+  ForbiddenSuperclass:
+    active: false
+    parentClasses: [ ]
   ForbiddenSuppress:
     active: false
     rules: []
@@ -793,6 +808,10 @@ style:
   UnnecessaryBackticks:
     active: false
   UnnecessaryBracesAroundTrailingLambda:
+    active: true
+  UnnecessaryChainedSafeCall:
+    active: true
+  UnnecessaryCompanionObjectAccess:
     active: true
   UnnecessaryFullyQualifiedName:
     active: true
